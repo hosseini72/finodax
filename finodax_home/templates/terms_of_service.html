@@ -1,0 +1,29 @@
+{% extends 'shared/_MAIN_LAYOUT.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/policy_pages.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="policy-page">
+  <div class="policy-container">
+    <div class="policy-header">
+      <h1>Terms of Service</h1>
+      <p>Last updated: {% if config and config.updated_at %}{{ config.updated_at|date:"F d, Y" }}{% else %}{% now "F d, Y" %}{% endif %}</p>
+    </div>
+    
+    <div class="policy-content">
+      {% if config and config.terms_of_service %}
+        {{ config.terms_of_service|safe }}
+      {% else %}
+        <div class="policy-empty">
+          <p>Terms of service content is not available at this time.</p>
+          <p>Please check back later or contact us for more information.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+

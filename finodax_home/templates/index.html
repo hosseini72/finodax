@@ -1,0 +1,372 @@
+{% extends 'shared/_MAIN_LAYOUT.html' %}
+{% load static %}
+
+{% block content %}
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg-effects">
+      <div class="grid-pattern"></div>
+      <div class="glow-orb glow-orb-1"></div>
+      <div class="glow-orb glow-orb-2"></div>
+    </div>
+    
+    <div class="hero-content">
+      <div class="hero-badge animate-fade-up">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3l1.912 5.813L20 10l-4.764 3.073L17.236 21 12 17.298 6.764 21l1.764-7.927L4 10l6.088-1.187z"/>
+        </svg>
+        <span>Software Development Agency</span>
+      </div>
+      
+      <h1 class="hero-title animate-fade-up-delay-1">
+        We Build
+        <span class="gradient-text">Digital Products</span>
+        That Scale
+      </h1>
+      
+      <p class="hero-description animate-fade-up-delay-2">
+        FINODAX transforms your business ideas into powerful, scalable software solutions.
+        From startups to enterprises, we deliver exceptional digital experiences.
+      </p>
+      
+      <div class="hero-buttons animate-fade-up-delay-3">
+        <a href="#contact" class="btn-primary btn-lg">
+          Start Your Project
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="#portfolio" class="btn-outline btn-lg">View Our Work</a>
+      </div>
+      
+      {% if about_us %}
+        <div class="hero-stats" style="display: none !important;">
+          {% if not about_us.projects_completed %}  
+            <div class="stat">
+              <div class="stat-value gradient-text">{{ about_us.projects_completed }}</div>
+              <div class="stat-label">Projects Completed</div>
+            </div>
+          {% endif %}
+          {% if about_us.satisfied_clients %}
+            <div class="stat">
+              <div class="stat-value gradient-text">{{ about_us.satisfied_clients }}</div>
+              <div class="stat-label">Happy Clients</div>
+            </div>
+          {% endif %}
+          {% if about_us.years_of_experience %}
+            <div class="stat">
+              <div class="stat-value gradient-text">{{ about_us.years_of_experience }}</div>
+              <div class="stat-label">Years of Experience</div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <div class="grid-pattern"></div>
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">What We Do</span>
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-description">End-to-end software development services tailored to your business needs</p>
+      </div>
+      
+      <div class="services-grid">
+        {% if service %}
+          {% for s in service %}
+          <a href="{% url 'finodax_home:service' slug=s.slug uuid=s.uuid %}" class="service-card glass-card">
+            <div class="service-icon">
+              {% if s.icon %}
+                <img src="{{ s.icon.url }}" alt="{{ s.title }}">
+              {% else %}
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              {% endif %}
+            </div>
+            <h3>{{ s.title }}</h3>
+            <p>{% if s.short_description %}{{ s.short_description|striptags|truncatewords:20 }}{% else %}{{ s.subtitle }}{% endif %}</p>
+          </a>
+          {% endfor %}
+        {% else %}
+          <!-- Default services if none exist in database -->
+          <div class="service-card glass-card">
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <h3>Web Applications</h3>
+            <p>Custom web platforms built with modern technologies for optimal performance and user experience.</p>
+          </div>
+          
+          <div class="service-card glass-card">
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>
+              </svg>
+            </div>
+            <h3>Mobile Apps</h3>
+            <p>Native and cross-platform mobile applications for iOS and Android that users love.</p>
+          </div>
+          
+          <div class="service-card glass-card">
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+              </svg>
+            </div>
+            <h3>Backend Systems</h3>
+            <p>Robust and scalable server infrastructure designed to handle millions of requests.</p>
+          </div>
+          
+          <div class="service-card glass-card">
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+              </svg>
+            </div>
+            <h3>AI Integration</h3>
+            <p>Leverage machine learning and AI to automate processes and gain valuable insights.</p>
+          </div>
+          
+          <div class="service-card glass-card">
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+              </svg>
+            </div>
+            <h3>Cloud Solutions</h3>
+            <p>Cloud architecture and DevOps that ensures reliability, security, and cost efficiency.</p>
+          </div>
+          
+          <div class="service-card glass-card">
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3>Cybersecurity</h3>
+            <p>Enterprise-grade security measures to protect your data and applications.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section id="process" class="process">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">How We Work</span>
+        <h2 class="section-title">Our Process</h2>
+        <p class="section-description">A proven methodology that delivers results on time and within budget</p>
+      </div>
+      
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <h3>Discovery</h3>
+            <p>We dive deep into understanding your business goals, target users, and technical requirements.</p>
+          </div>
+        </div>
+        
+        <div class="process-step">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+              </svg>
+            </div>
+            <h3>Strategy & Design</h3>
+            <p>Our team creates wireframes, prototypes, and a detailed roadmap for your project.</p>
+          </div>
+        </div>
+        
+        <div class="process-step">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/>
+              </svg>
+            </div>
+            <h3>Development</h3>
+            <p>Agile development with regular updates, code reviews, and quality assurance testing.</p>
+          </div>
+        </div>
+        
+        <div class="process-step">
+          <div class="step-number">04</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+              </svg>
+            </div>
+            <h3>Launch & Support</h3>
+            <p>We deploy your application and provide ongoing maintenance and support.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  {% if project %}
+  <section id="portfolio" class="portfolio">
+    <div class="grid-pattern"></div>
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Our Work</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-description">Solutions that have transformed businesses across various industries</p>
+      </div>
+      <div class="portfolio-grid">
+          {% for p in project %}
+          <a href="{% url 'finodax_home:project' slug=p.slug uuid=p.uuid %}" class="portfolio-card glass-card">
+            <div class="portfolio-image" style="height: auto; min-height: 180px; aspect-ratio: 20/9; display: flex; align-items: center; justify-content: center; background: var(--bg-secondary);">
+              {% if p.image %}
+                <img src="{{ p.image.url }}" alt="{{ p.title }}" loading="lazy" class="portfolio-img" style="width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: center;">
+              {% else %}
+                <div class="portfolio-placeholder">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21,15 16,10 5,21"/>
+                  </svg>
+                  <span>No Image</span>
+                </div>
+              {% endif %}
+            </div>
+            <div class="portfolio-content">
+              {% if p.category %}
+                <span class="portfolio-category">{{ p.category.name }}</span>
+              {% endif %}
+              <h3>{{ p.title }}</h3>
+              <p>{% if p.excerpt %}{{ p.excerpt|striptags|truncatewords:40 }}{% else %}{{ p.short_description|striptags|truncatewords:20 }}{% endif %}</p>
+            </div>
+          </a>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="section-container">
+      <div class="about-grid">
+        <div class="about-content">
+          <span class="section-tag">About Us</span>
+          <h2 class="section-title text-left">Your Trusted Technology Partner</h2>
+          <p class="about-text">
+            FINODAX is a full-service software development company dedicated to turning your 
+            business vision into reality. With a team of experienced developers, designers, 
+            and strategists, we deliver solutions that drive growth and innovation.
+          </p>
+          <p class="about-text">
+            We believe in building long-term partnerships with our clients, understanding 
+            their unique challenges, and crafting custom solutions that exceed expectations.
+          </p>
+          
+          <div class="highlights-grid">
+            <div class="highlight-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
+              </svg>
+              <span>Agile development methodology</span>
+            </div>
+            <div class="highlight-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
+              </svg>
+              <span>Transparent communication</span>
+            </div>
+            <div class="highlight-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
+              </svg>
+              <span>On-time delivery guarantee</span>
+            </div>
+            <div class="highlight-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
+              </svg>
+              <span>24/7 support availability</span>
+            </div>
+            <div class="highlight-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
+              </svg>
+              <span>Scalable architecture</span>
+            </div>
+            <div class="highlight-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
+              </svg>
+              <span>Security-first approach</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="about-stats-wrapper">
+          <div class="about-stats-glow"></div>
+          {% if home_page and home_page.logo %}
+          <div class="about-stats glass-card" style="display: flex; align-items: center; justify-content: center; padding: 3rem;">
+            <img src="{{ home_page.logo.url }}" alt="Logo" style="max-width: 100%; height: auto; object-fit: contain;">
+          </div>
+          {% else %}
+          <div class="about-stats glass-card">
+            <div class="about-stat">
+              <div class="stat-value gradient-text">150+</div>
+              <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="about-stat">
+              <div class="stat-value gradient-text">50+</div>
+              <div class="stat-label">Global Clients</div>
+            </div>
+            <div class="about-stat">
+              <div class="stat-value gradient-text">25+</div>
+              <div class="stat-label">Team Members</div>
+            </div>
+            <div class="about-stat">
+              <div class="stat-value gradient-text">99%</div>
+              <div class="stat-label">Client Satisfaction</div>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="grid-pattern"></div>
+    <div class="contact-glow"></div>
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Start Your Project</h2>
+        <p class="section-description">Ready to transform your ideas into reality? Let's discuss your project.</p>
+      </div>
+      
+      <div class="contact-grid">
+          {% include 'shared/contact_us.html' %}
+      </div>
+    </div>
+  </section>
+  
+{% endblock %}

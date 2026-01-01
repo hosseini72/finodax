@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: django-app-finodax
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - DJANGO_SETTINGS_MODULE=finodax.settings
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - .:/app  # Mount current directory (where manage.py and docker-compose.yml are located)
+      - ./ssl:/app/ssl:ro  # SSL certificates (if they exist)
+      - finodax-staticfiles:/app/staticfiles  # Named volume for static files
+    networks:
+      - finodax-network
+    expose:
+      - "5000"
+    command: >
+      sh -c "cd /app &&
+             python manage.py migrate --noinput &&
+             python manage.py collectstatic --noinput &&
+             gunicorn --bind 0.0.0.0:5000 --workers 3 --timeout 120 --chdir /app finodax.wsgi:application"
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-finodax
+    restart: unless-stopped
+    ports:
+      - "8001:80"
+      - "8443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - .:/app:ro  # Read-only access to Django data (same directory as manage.py)
+      - ./ssl:/etc/nginx/ssl:ro  # SSL certificates (if they exist)
+      - finodax-staticfiles:/app/staticfiles:ro  # Read-only access to static files
+      - finodax-nginx-data:/var/log/nginx
+    depends_on:
+      - web
+    networks:
+      - finodax-network
+
+networks:
+  finodax-network:
+    name: finodax-network
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.20.0.0/16
+
+volumes:
+  finodax-nginx-data:
+    driver: local
+  finodax-staticfiles:
+    driver: local

@@ -1,0 +1,44 @@
+{% load static %}
+
+<nav class="navbar">
+    <div class="nav-container">
+      <a href="{% url 'finodax_home:home' %}" class="logo">
+        {% if home_page and home_page.logo %}
+        <div class="logo-icon">
+          <img src="{{ home_page.logo.url }}" alt="FINODAX Logo">
+        </div>
+        {% endif %}
+        <span class="logo-text">FINODAX</span>
+      </a>
+      
+      <div class="nav-links" id="navLinks">
+        <a href="{% url 'finodax_home:home' %}#services">Services</a>
+        <a href="{% url 'finodax_home:home' %}#process">Process</a>
+        <a href="{% url 'finodax_home:home' %}#portfolio">Portfolio</a>
+        <a href="{% url 'finodax_home:home' %}#about">About</a>
+        <a href="{% url 'finodax_home:home' %}#contact">Contact</a>
+        <a href="{% url 'finodax_home:home' %}#contact" class="btn-primary nav-cta">Get Started</a>
+      </div>
+      
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <svg class="menu-icon" id="menuIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="close-icon hidden" id="closeIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    
+    <div class="mobile-nav hidden" id="mobileNav">
+      <a href="{% url 'finodax_home:home' %}#services">Services</a>
+      <a href="{% url 'finodax_home:home' %}#process">Process</a>
+      <a href="{% url 'finodax_home:home' %}#portfolio">Portfolio</a>
+      <a href="{% url 'finodax_home:home' %}#about">About</a>
+      <a href="{% url 'finodax_home:home' %}#contact">Contact</a>
+      <a href="{% url 'finodax_home:home' %}#contact" class="btn-primary">Get Started</a>
+    </div>
+  </nav>

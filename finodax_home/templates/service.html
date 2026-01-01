@@ -1,0 +1,151 @@
+{% extends 'shared/_MAIN_LAYOUT.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'service.css' %}">
+{% endblock %}
+
+{% block content %}
+
+  <!-- Hero Section -->
+  <section class="hero" style="width: 100%; padding: 0;">
+    <div class="hero-bg-effects">
+      <div class="grid-pattern"></div>
+      <div class="glow-orb glow-orb-1"></div>
+      <div class="glow-orb glow-orb-2"></div>
+    </div>
+    
+    <div class="hero-content" style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 120px 40px 80px; text-align: center;">
+      <div class="hero-badge animate-fade-up" style="display: inline-flex; align-items: center; justify-content: center;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3l1.912 5.813L20 10l-4.764 3.073L17.236 21 12 17.298 6.764 21l1.764-7.927L4 10l6.088-1.187z"/>
+        </svg>
+        <span>Our Services</span>
+      </div>
+      
+      <h1 class="hero-title animate-fade-up-delay-1" style="text-align: center; margin: 30px 0 20px;">
+        {{ service.title }}
+      </h1>
+      
+      <p class="hero-description animate-fade-up-delay-2" style="text-align: center; max-width: 700px; margin: 0 auto 40px;">
+        {{ service.subtitle }}
+      </p>
+      
+      {% if service.image %}
+      <div style="width: 100%; max-width: 900px; margin: 0 auto 40px; display: flex; justify-content: center;">
+        <div class="glass-card" style="width: 100%; padding: 20px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);">
+          <img src="{{ service.image.url }}" alt="{{ service.title }}" style="width: 100%; height: auto; border-radius: 12px; display: block;">
+        </div>
+      </div>
+      {% endif %}
+      
+      <div class="hero-buttons animate-fade-up-delay-3" style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+        <a href="#contact" class="btn-primary btn-lg" style="display: inline-flex; align-items: center; gap: 8px;">
+          Get Started
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="#details" class="btn-outline btn-lg">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Details Section -->
+  <section id="details" class="about" style="width: 100%; padding: 0;">
+    <div style="width: 100%; padding: 100px 40px; margin: 0 auto; display: flex; justify-content: center;">
+      <div style="max-width: 900px; width: 100%; margin: 0 auto;">
+        <div class="about-content" style="width: 100%; text-align: center;">
+          <span class="section-tag">Service Overview</span>
+          <h2 class="section-title" style="margin-bottom: 30px; text-align: center;">{{ service.title }}</h2>
+          {% if service.short_description %}
+          <div class="about-text" style="margin-bottom: 25px; font-size: 18px; line-height: 1.8; color: #666; text-align: center;">
+            {{ service.short_description|safe }}
+          </div>
+          {% endif %}
+          {% if service.description %}
+          <div class="about-text" style="font-size: 16px; line-height: 1.8; color: #555; text-align: justify;">
+            {{ service.description|safe }}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose This Service Section -->
+  <section class="services">
+    <div class="grid-pattern"></div>
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Why Choose Us</span>
+        <h2 class="section-title">What Makes Us Different</h2>
+        <p class="section-description">We deliver exceptional results through proven methodologies and cutting-edge technology</p>
+      </div>
+      
+      <div class="services-grid">
+        <div class="service-card glass-card">
+          <div class="service-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
+            </svg>
+          </div>
+          <h3>Expert Team</h3>
+          <p>Our experienced developers and designers bring years of industry expertise to every project.</p>
+        </div>
+        
+        <div class="service-card glass-card">
+          <div class="service-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Quality Assurance</h3>
+          <p>Rigorous testing and quality control processes ensure your solution meets the highest standards.</p>
+        </div>
+        
+        <div class="service-card glass-card">
+          <div class="service-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <h3>Fast Delivery</h3>
+          <p>Agile development methodology ensures rapid iteration and timely project completion.</p>
+        </div>
+        
+        <div class="service-card glass-card">
+          <div class="service-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <h3>Cost Effective</h3>
+          <p>Transparent pricing and efficient processes deliver maximum value for your investment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="grid-pattern"></div>
+    <div class="contact-glow"></div>
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Ready to Get Started?</h2>
+        <p class="section-description">Let's discuss how we can help bring your vision to life</p>
+      </div>
+      
+      <div class="contact-grid">
+          {% include 'shared/contact_us.html' %}
+      </div>
+    </div>
+  </section>
+  
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'service.js' %}"></script>
+{% endblock %}

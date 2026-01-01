@@ -1,0 +1,84 @@
+<div class="contact-form glass-card">
+<form id="contactForm">
+    {% csrf_token %}
+    
+    <!-- Honeypot field - hidden from users but visible to bots -->
+    <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
+      <label for="website">Website (leave blank)</label>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+    
+    <!-- Timestamp for submission timing validation -->
+    <input type="hidden" id="form_timestamp" name="form_timestamp" value="">
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="John Doe" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="john@company.com" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="company">Company Name</label>
+      <input type="text" id="company" name="company" placeholder="Your Company">
+    </div>
+    <div class="form-group">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" placeholder="Tell us about your project..." required></textarea>
+    </div>
+    <button type="submit" class="btn-primary btn-lg btn-full">
+      Send Message
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/>
+      </svg>
+    </button>
+  </form>
+</div>
+  <div class="contact-info">
+    {% if contact_us %}
+      {% if contact_us.email %}
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Email Us</h3>
+          <p><a href="mailto:{{ contact_us.email }}" style="color: inherit; text-decoration: none;">{{ contact_us.email }}</a></p>
+        </div>
+      </div>
+      {% endif %}
+      
+      {% if contact_us.phone %}
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Call Us</h3>
+          <p><a href="tel:{{ contact_us.phone }}" style="color: inherit; text-decoration: none;">{{ contact_us.phone }}</a></p>
+        </div>
+      </div>
+      {% endif %}
+      
+      {% if contact_us.address %}
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Visit Us</h3>
+          <p>{{ contact_us.address }}</p>
+        </div>
+      </div>
+      {% endif %}
+    {% endif %}
+  </div>

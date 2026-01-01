@@ -1,0 +1,17 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    {% include 'shared/header_refs.html' %}
+    {% block extra_css %}{% endblock %}
+    {% include 'shared/header.html' %}
+
+<body>
+
+    {% block content %}
+    
+    {% endblock %}
+
+    {% include 'shared/footer.html' %}
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

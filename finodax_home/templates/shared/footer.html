@@ -1,0 +1,197 @@
+{% load static %}
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-grid">
+        <!-- Brand Section -->
+        <div class="footer-column footer-brand">
+          <a href="{% url 'finodax_home:home' %}" class="footer-logo">
+            {% if config and config.footer_logo %}
+              <img src="{{ config.footer_logo.url }}" alt="{% if config.title %}{{ config.title }}{% else %}FINODAX{% endif %} Logo" class="footer-logo-img">
+            {% endif %}
+            <span class="logo-text">{% if config and config.title %}{{ config.title }}{% else %}FINODAX{% endif %}</span>
+          </a>
+          {% if config and config.footer_description %}
+            <p class="footer-description">{{ config.footer_description|safe }}</p>
+          {% endif %}
+          
+          <!-- Social Media Links -->
+          <div class="footer-social">
+            <h5>Follow Us</h5>
+            <div class="social-links">
+              {% if contact_us %}
+                {% if contact_us.facebook %}
+                <a href="{{ contact_us.facebook }}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook" title="Facebook">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1h3z"/>
+                  </svg>
+                </a>
+                {% endif %}
+                
+                {% if contact_us.X %}
+                <a href="{{ contact_us.X }}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X (Twitter)" title="X (Twitter)">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
+                </a>
+                {% endif %}
+                
+                {% if contact_us.instagram %}
+                <a href="{{ contact_us.instagram }}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram" title="Instagram">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                  </svg>
+                </a>
+                {% endif %}
+                
+                {% if contact_us.linkedin %}
+                <a href="{{ contact_us.linkedin }}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn" title="LinkedIn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>
+                  </svg>
+                </a>
+                {% endif %}
+                
+                {% if contact_us.youtube %}
+                <a href="{{ contact_us.youtube }}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube" title="YouTube">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+                  </svg>
+                </a>
+                {% endif %}
+                
+                {% if contact_us.whatsapp %}
+                <a href="{{ contact_us.whatsapp }}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp" title="WhatsApp">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+                    <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0-5 5h1a.5.5 0 0 0 0-1H4a.5.5 0 0 0 0 1h1a5 5 0 0 0 5-5v-1a.5.5 0 0 0-.5-.5z"/>
+                  </svg>
+                </a>
+                {% endif %}
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Links Section -->
+        <div class="footer-column">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'finodax_home:home' %}">Home</a></li>
+            <li><a href="{% url 'finodax_home:home' %}#services">Services</a></li>
+            <li><a href="{% url 'finodax_home:home' %}#portfolio">Portfolio</a></li>
+            <li><a href="{% url 'finodax_home:home' %}#about">About Us</a></li>
+            <li><a href="{% url 'finodax_home:home' %}#process">Our Process</a></li>
+            <li><a href="{% url 'finodax_home:home' %}#contact">Contact</a></li>
+            <li><a href="{% url 'finodax_home:blogs' %}">Blog</a></li>
+          </ul>
+        </div>
+
+        <!-- Services Section -->
+        <div class="footer-column">
+          <h4 class="footer-title">Services</h4>
+          <ul class="footer-links">
+            {% if footer_services %}
+              {% for s in footer_services %}
+                <li><a href="{% url 'finodax_home:service' slug=s.slug uuid=s.uuid %}">{{ s.title }}</a></li>
+              {% endfor %}
+            {% else %}
+              <li><a href="{% url 'finodax_home:home' %}#services">Web Development</a></li>
+              <li><a href="{% url 'finodax_home:home' %}#services">Mobile Apps</a></li>
+              <li><a href="{% url 'finodax_home:home' %}#services">Backend Systems</a></li>
+              <li><a href="{% url 'finodax_home:home' %}#services">AI Integration</a></li>
+              <li><a href="{% url 'finodax_home:home' %}#services">Cloud Solutions</a></li>
+            {% endif %}
+          </ul>
+        </div>
+
+        <!-- Contact Info Section -->
+        <div class="footer-column footer-contact">
+          <h4 class="footer-title">Get In Touch</h4>
+          {% if contact_us %}
+            {% if contact_us.email %}
+            <div class="footer-contact-item">
+              <div class="contact-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </div>
+              <div>
+                <a href="mailto:{{ contact_us.email }}">{{ contact_us.email }}</a>
+              </div>
+            </div>
+            {% endif %}
+            
+            {% if contact_us.phone %}
+            <div class="footer-contact-item">
+              <div class="contact-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <a href="tel:{{ contact_us.phone }}">{{ contact_us.phone }}</a>
+              </div>
+            </div>
+            {% endif %}
+            
+            {% if contact_us.address %}
+            <div class="footer-contact-item">
+              <div class="contact-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <span>{{ contact_us.address }}</span>
+              </div>
+            </div>
+            {% endif %}
+          {% endif %}
+          
+          <a href="{% url 'finodax_home:home' %}#contact" class="footer-cta">
+            Start Your Project
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p class="copyright">
+          © {% now "Y" %} <strong>FINODAX</strong>. All rights reserved.
+        </p>
+        <div class="footer-legal">
+          <a href="{% url 'finodax_home:privacy_policy' %}">Privacy Policy</a>
+          <span class="separator">•</span>
+          <a href="{% url 'finodax_home:terms_of_service' %}">Terms of Service</a>
+          <span class="separator">•</span>
+          <a href="{% url 'finodax_home:cookie_policy' %}">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Notification -->
+<div class="toast hidden" id="toast">
+  <div class="toast-content">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
+    </svg>
+    <div>
+      <strong>Message Sent!</strong>
+      <p>We'll get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'js/main.js' %}?v={% now 'U' %}"></script>
+{% block extra_js %}{% endblock %}
+

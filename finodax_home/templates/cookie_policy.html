@@ -1,0 +1,34 @@
+{% extends 'shared/_MAIN_LAYOUT.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/policy_pages.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="policy-page">
+  <div class="policy-container">
+    <div class="policy-header">
+      <h1>Cookie Policy</h1>
+      <p>Last updated: {% if config and config.updated_at %}{{ config.updated_at|date:"F d, Y" }}{% else %}{% now "F d, Y" %}{% endif %}</p>
+    </div>
+    
+    <div class="policy-content">
+      <div class="no-cookies-notice">
+        <strong>Important Notice:</strong>
+        <p>We do not save any cookies in your browser. This website operates without using cookies to track or store user information.</p>
+      </div>
+      
+      {% if config and config.cookie_policy %}
+        {{ config.cookie_policy|safe }}
+      {% else %}
+        <div class="policy-empty">
+          <p>Cookie policy content is not available at this time.</p>
+          <p>Please check back later or contact us for more information.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,436 @@
+{% extends 'shared/_MAIN_LAYOUT.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+  .blog-detail-hero {
+    width: 100%;
+    padding: 120px 40px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .blog-detail-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+    opacity: 0.5;
+  }
+  
+  .blog-detail-hero-content {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    z-index: 1;
+  }
+  
+  .blog-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: rgba(99, 102, 241, 0.1);
+    color: #6366f1;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  
+  .blog-detail-hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 20px 0;
+    line-height: 1.2;
+  }
+  
+  .blog-detail-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    color: #666;
+    font-size: 16px;
+  }
+  
+  .blog-detail-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .blog-detail-image {
+    max-width: 1200px;
+    margin: 0 auto 60px;
+    padding: 0 40px;
+  }
+  
+  .blog-detail-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  }
+  
+  .blog-detail-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 40px 100px;
+  }
+  
+  .blog-detail-excerpt {
+    font-size: 1.5rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 40px;
+    font-weight: 400;
+    padding: 30px;
+    background: rgba(99, 102, 241, 0.05);
+    border-left: 4px solid #6366f1;
+    border-radius: 8px;
+  }
+  
+  .blog-detail-description {
+    font-size: 1.125rem;
+    line-height: 1.9;
+    color: #444;
+    margin-bottom: 40px;
+  }
+  
+  .blog-detail-description h2,
+  .blog-detail-description h3 {
+    margin-top: 40px;
+    margin-bottom: 20px;
+    color: #1a1a1a;
+  }
+  
+  .blog-detail-description h2 {
+    font-size: 2rem;
+  }
+  
+  .blog-detail-description h3 {
+    font-size: 1.5rem;
+  }
+  
+  .blog-detail-description p {
+    margin-bottom: 20px;
+  }
+  
+  .blog-detail-description ul,
+  .blog-detail-description ol {
+    margin: 20px 0;
+    padding-left: 30px;
+  }
+  
+  .blog-detail-description li {
+    margin-bottom: 10px;
+  }
+  
+  .blog-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 40px 0;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 12px;
+  }
+  
+  .blog-tag {
+    padding: 8px 16px;
+    background: white;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+  }
+  
+  .blog-share {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 40px 0;
+    padding: 20px;
+    background: rgba(99, 102, 241, 0.05);
+    border-radius: 12px;
+  }
+  
+  .blog-share-label {
+    font-weight: 600;
+    color: #333;
+  }
+  
+  .blog-share-buttons {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .blog-share-btn {
+    padding: 8px 16px;
+    background: white;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .blog-share-btn:hover {
+    background: #6366f1;
+    color: white;
+    border-color: #6366f1;
+  }
+  
+  .related-blogs {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 100px;
+  }
+  
+  .related-blogs-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  
+  .section-tag {
+    display: inline-block;
+    padding: 8px 16px;
+    background: rgba(99, 102, 241, 0.1);
+    color: #6366f1;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+  
+  .related-blogs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+  }
+  
+  .related-blog-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  
+  .related-blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  }
+  
+  .related-blog-card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  
+  .related-blog-card-content {
+    padding: 20px;
+  }
+  
+  .related-blog-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #1a1a1a;
+    line-height: 1.3;
+  }
+  
+  .related-blog-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+    color: #999;
+    margin-top: 15px;
+  }
+  
+  @media (max-width: 768px) {
+    .blog-detail-hero h1 {
+      font-size: 2rem;
+    }
+    
+    .blog-detail-meta {
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .related-blogs-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+  <!-- Hero Section -->
+  <section class="blog-detail-hero">
+    <div class="blog-detail-hero-bg"></div>
+    <div class="blog-detail-hero-content">
+      {% if blog.category %}
+      <div class="blog-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M7 7h10M7 12h10M7 17h10"/>
+        </svg>
+        {{ blog.category.name }}
+      </div>
+      {% endif %}
+      
+      <h1>{{ blog.title }}</h1>
+      
+      <div class="blog-detail-meta">
+        <div class="blog-detail-meta-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>{{ blog.author }}</span>
+        </div>
+        <div class="blog-detail-meta-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+          <span>{{ blog.published_date|date:"F d, Y" }}</span>
+        </div>
+        <div class="blog-detail-meta-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span>{{ blog.views_count }} views</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Image -->
+  {% if blog.image %}
+  <div class="blog-detail-image">
+    <img src="{{ blog.image.url }}" alt="{{ blog.title }}">
+  </div>
+  {% endif %}
+
+  <!-- Blog Content -->
+  <div class="blog-detail-content">
+    <div class="blog-detail-excerpt">
+      {{ blog.excerpt }}
+    </div>
+    
+    <div class="blog-detail-description">
+      {{ blog.description|safe }}
+    </div>
+    
+    <!-- Tags -->
+    {% if blog.tags %}
+    <div class="blog-tags">
+      <strong style="margin-right: 10px;">Tags:</strong>
+      {% for tag in blog.get_tags_list %}
+      <span class="blog-tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+    
+    <!-- Share Buttons -->
+    <div class="blog-share">
+      <span class="blog-share-label">Share:</span>
+      <div class="blog-share-buttons">
+        <a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}&text={{ blog.title }}" 
+           target="_blank" 
+           class="blog-share-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 4s-7 4-7 8c0 4 7 8 7 8M22 4s-7-4-7-8c0-4 7-8 7-8M22 4H2"/>
+          </svg>
+          Twitter
+        </a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}" 
+           target="_blank" 
+           class="blog-share-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" 
+           target="_blank" 
+           class="blog-share-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+          Facebook
+        </a>
+      </div>
+    </div>
+    
+    <!-- External Link -->
+    {% if blog.link %}
+    <div style="text-align: center; margin: 40px 0;">
+      <a href="{{ blog.link }}" target="_blank" class="btn-primary btn-lg" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+        Read Full Article
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Related Blogs -->
+  {% if related_blogs %}
+  <div class="related-blogs">
+    <div class="related-blogs-header">
+      <span class="section-tag">Related Articles</span>
+      <h2 class="section-title">You Might Also Like</h2>
+    </div>
+    <div class="related-blogs-grid">
+      {% for related_blog in related_blogs %}
+      <a href="{% url 'finodax_home:blog' slug=related_blog.slug uuid=related_blog.uuid %}" class="related-blog-card">
+        {% if related_blog.image %}
+        <img src="{{ related_blog.image.url }}" alt="{{ related_blog.title }}" class="related-blog-card-image">
+        {% else %}
+        <div class="related-blog-card-image" style="background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">
+          📝
+        </div>
+        {% endif %}
+        <div class="related-blog-card-content">
+          {% if related_blog.category %}
+          <span style="display: inline-block; padding: 4px 10px; background: rgba(99, 102, 241, 0.1); color: #6366f1; border-radius: 6px; font-size: 11px; font-weight: 600; margin-bottom: 10px;">
+            {{ related_blog.category.name }}
+          </span>
+          {% endif %}
+          <h3 class="related-blog-card-title">{{ related_blog.title }}</h3>
+          <div class="related-blog-card-meta">
+            <span>{{ related_blog.published_date|date:"M d, Y" }}</span>
+            <span>•</span>
+            <span>{{ related_blog.views_count }} views</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+{% endblock %}
