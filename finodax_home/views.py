@@ -35,7 +35,7 @@ def home(request):
         service = None
     
     try:
-        project = Portfolio.objects.all()[:3]
+        project = Portfolio.objects.all()[:9]
     except Portfolio.DoesNotExist:
         project = None
     
