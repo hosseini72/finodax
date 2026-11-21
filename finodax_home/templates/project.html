@@ -2,196 +2,153 @@
 {% load static %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/project.css' %}">
-
+<link rel="stylesheet" href="{% static 'css/project.css' %}?v={% now 'U' %}">
 {% endblock %}
 
 {% block content %}
+<article class="project-page">
+  <header class="project-hero">
+    <div class="grid-pattern" aria-hidden="true"></div>
+    <div class="project-hero-inner">
+      <nav class="project-crumb" aria-label="Breadcrumb">
+        <a href="{% url 'finodax_home:home' %}">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="{% url 'finodax_home:home' %}#portfolio">Portfolio</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ project.title }}</span>
+      </nav>
 
-  <!-- Hero Section -->
-  <section class="hero" style="width: 100%; padding: 0;">
-    <div class="hero-bg-effects">
-      <div class="grid-pattern"></div>
-      <div class="glow-orb glow-orb-1"></div>
-      <div class="glow-orb glow-orb-2"></div>
-    </div>
-    
-    <div class="hero-content" style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 120px 40px 80px; text-align: center;">
-      <div class="hero-badge animate-fade-up" style="display: inline-flex; align-items: center; justify-content: center;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 3l1.912 5.813L20 10l-4.764 3.073L17.236 21 12 17.298 6.764 21l1.764-7.927L4 10l6.088-1.187z"/>
-        </svg>
-        {% if project.category %}
-        <span>{{ project.category.name }}</span>
-        {% else %}
-        <span>Featured Project</span>
-        {% endif %}
-      </div>
-      
-      <h1 class="hero-title animate-fade-up-delay-1" style="text-align: center; margin: 30px 0 20px;">
-        {{ project.title }}
-      </h1>
-      
-      <p class="hero-description animate-fade-up-delay-2" style="text-align: center; max-width: 700px; margin: 0 auto 40px;">
-        {% if project.short_description and project.short_description.strip %}
-        {{ project.short_description|striptags|truncatewords:30 }}
-        {% elif project.excerpt and project.excerpt.strip %}
-        {{ project.excerpt|striptags|truncatewords:30 }}
-        {% endif %}
-      </p>
-      
-      {% if project.image %}
-      <div style="width: 100%; max-width: 900px; margin: 0 auto 40px; display: flex; justify-content: center;">
-        <div class="glass-card" style="width: 100%; padding: 20px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);">
-          <img src="{{ project.image.url }}" alt="{{ project.title }}" style="width: 100%; height: auto; border-radius: 12px; display: block;">
+      <div class="project-hero-grid{% if project.image %} has-visual{% endif %}">
+        <div class="project-hero-copy">
+          <div class="project-kicker-row">
+            {% if project.category %}
+            <span class="project-kicker">{{ project.category.name }}</span>
+            {% else %}
+            <span class="project-kicker">Featured project</span>
+            {% endif %}
+            {% if project.link %}
+            <span class="project-status"><span class="project-status-dot" aria-hidden="true"></span>Live</span>
+            {% endif %}
+          </div>
+
+          <h1>{{ project.title }}</h1>
+
+          {% if project.short_description and project.short_description.strip %}
+          <p class="project-lead">{{ project.short_description|striptags|truncatewords:42 }}</p>
+          {% elif project.excerpt and project.excerpt.strip %}
+          <p class="project-lead">{{ project.excerpt|striptags|truncatewords:42 }}</p>
+          {% endif %}
+
+          <div class="project-actions">
+            {% if project.link %}
+            <a href="{{ project.link }}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-lg">
+              Visit live site
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn-outline btn-lg">Start a similar project</a>
+            {% else %}
+            <a href="#contact" class="btn-primary btn-lg">Start a similar project</a>
+            {% endif %}
+          </div>
         </div>
+
+        {% if project.image %}
+        <figure class="project-visual">
+          <img src="{{ project.image.url }}" alt="{{ project.title }}" width="492" height="413">
+        </figure>
+        {% endif %}
       </div>
-      {% endif %}
-      
-      {% if project.link %}
-      <div class="hero-buttons animate-fade-up-delay-3" style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-        <a href="{{ project.link }}" target="_blank" class="btn-primary btn-lg" style="display: inline-flex; align-items: center; gap: 8px;">
-          View Project
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
+    </div>
+  </header>
+
+  {% if project.description and project.description.strip %}
+  <section id="details" class="project-story">
+    <div class="project-story-inner">
+      <div class="project-story-intro">
+        <span class="section-tag">Overview</span>
+        <h2>What we built</h2>
+      </div>
+      <div class="project-prose">
+        {{ project.description|safe }}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if key_features %}
+  <section class="project-features" aria-labelledby="project-features-title">
+    <div class="project-features-inner">
+      <div class="section-header">
+        <span class="section-tag">Highlights</span>
+        <h2 class="section-title" id="project-features-title">Key features</h2>
+      </div>
+      <div class="project-feature-grid">
+        {% for feature in key_features %}
+        <article class="project-feature glass-card">
+          <div class="project-feature-icon" aria-hidden="true">
+            {% if feature.icon %}
+            <img src="{{ feature.icon.url }}" alt="">
+            {% else %}
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
+            </svg>
+            {% endif %}
+          </div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description|striptags }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if related_projects %}
+  <section class="project-related" aria-labelledby="related-title">
+    <div class="project-related-inner">
+      <div class="project-related-head">
+        <div>
+          <span class="section-tag">More work</span>
+          <h2 id="related-title">Other projects</h2>
+        </div>
+        <a href="{% url 'finodax_home:home' %}#portfolio" class="project-related-all">View all work</a>
+      </div>
+      <div class="project-related-grid">
+        {% for item in related_projects %}
+        <a href="{% url 'finodax_home:project' slug=item.slug uuid=item.uuid %}" class="project-related-card glass-card">
+          <div class="project-related-media">
+            {% if item.image %}
+            <img src="{{ item.image.url }}" alt="" loading="lazy">
+            {% endif %}
+          </div>
+          <div class="project-related-body">
+            {% if item.category %}<span>{{ item.category.name }}</span>{% endif %}
+            <h3>{{ item.title }}</h3>
+          </div>
         </a>
-        <a href="#details" class="btn-outline btn-lg">Learn More</a>
-      </div>
-      {% endif %}
-    </div>
-  </section>
-
-
-  <!-- Project Details Section -->
-  <section id="details" class="about" style="width: 100%; padding: 0;">
-    <div style="width: 100%; padding: 100px 40px; margin: 0 auto; display: flex; justify-content: center;">
-      <div style="max-width: 900px; width: 100%; margin: 0 auto;">
-        <div class="about-content" style="width: 100%; text-align: center;">
-          <span class="section-tag">Project Overview</span>
-          <h2 class="section-title" style="margin-bottom: 30px; text-align: center;">{{ project.title }}</h2>
-          {% if project.short_description %}
-          <div class="about-text" style="margin-bottom: 25px; font-size: 18px; line-height: 1.8; color: #666; text-align: center;">
-            {{ project.short_description|safe }}
-          </div>
-          {% endif %}
-          {% if project.description %}
-          <div class="about-text" style="font-size: 16px; line-height: 1.8; color: #555; text-align: justify;">
-            {{ project.description|safe }}
-          </div>
-          {% elif project.excerpt %}
-          <div class="about-text" style="font-size: 16px; line-height: 1.8; color: #555; text-align: justify;">
-            {{ project.excerpt|safe }}
-          </div>
-          {% endif %}
-          
-          {% if project.category %}
-          <div class="highlights-grid" style="margin-top: 40px; display: flex; justify-content: center;">
-            <div class="highlight-item" style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; background: rgba(0, 0, 0, 0.03); border-radius: 8px;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M7 7h10M7 12h10M7 17h10"/>
-              </svg>
-              <span style="font-weight: 500;">Category: {{ project.category.name }}</span>
-            </div>
-          </div>
-          {% endif %}
-        </div>
+        {% endfor %}
       </div>
     </div>
   </section>
+  {% endif %}
 
-  <!-- Key Features Section -->
-  <section class="services">
-    <div class="grid-pattern"></div>
+  <section id="contact" class="contact project-contact">
+    <div class="grid-pattern" aria-hidden="true"></div>
     <div class="section-container">
       <div class="section-header">
-        <span class="section-tag">Project Highlights</span>
-        <h2 class="section-title">Key Features</h2>
-        <p class="section-description">What makes this project stand out</p>
+        <span class="section-tag">Get in touch</span>
+        <h2 class="section-title">Have a similar project?</h2>
+        <p class="section-description">Tell us what you want to build. We reply within 24 hours.</p>
       </div>
-      
-      <div class="services-grid">
-        {% if key_features %}
-          {% for feature in key_features %}
-          <div class="service-card glass-card">
-            <div class="service-icon">
-              {% if feature.icon %}
-                <img src="{{ feature.icon.url }}" alt="{{ feature.title }}" style="width: 28px; height: 28px; object-fit: contain;">
-              {% else %}
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
-                </svg>
-              {% endif %}
-            </div>
-            <h3>{{ feature.title }}</h3>
-            <p>{{ feature.description|striptags|truncatewords:25 }}</p>
-          </div>
-          {% endfor %}
-        {% else %}
-          <!-- Default features if none exist -->
-          <div class="service-card glass-card">
-            <div class="service-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-            </div>
-            <h3>Secure & Reliable</h3>
-            <p>Built with enterprise-grade security measures to protect user data and ensure system reliability.</p>
-          </div>
-          
-          <div class="service-card glass-card">
-            <div class="service-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-              </svg>
-            </div>
-            <h3>High Performance</h3>
-            <p>Optimized for speed and efficiency, delivering exceptional user experience across all devices.</p>
-          </div>
-          
-          <div class="service-card glass-card">
-            <div class="service-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-              </svg>
-            </div>
-            <h3>Scalable Architecture</h3>
-            <p>Designed to grow with your business, handling increased load and user base seamlessly.</p>
-          </div>
-          
-          <div class="service-card glass-card">
-            <div class="service-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
-              </svg>
-            </div>
-            <h3>Quality Assured</h3>
-            <p>Thoroughly tested and validated to meet the highest standards of quality and performance.</p>
-          </div>
-        {% endif %}
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="contact">
-    <div class="grid-pattern"></div>
-    <div class="contact-glow"></div>
-    <div class="section-container">
-      <div class="section-header">
-        <span class="section-tag">Get In Touch</span>
-        <h2 class="section-title">Have a Similar Project?</h2>
-        <p class="section-description">Let's discuss how we can help bring your vision to life</p>
-      </div>
-      
       <div class="contact-grid">
-          {% include 'shared/contact_us.html' %}
-       </div>
+        {% include 'shared/contact_us.html' %}
+      </div>
     </div>
   </section>
-  
-{% endblock %}
-
-{% block extra_js %}
-<script src="{% static 'js/project.js' %}"></script>
+</article>
+<script>
+  document.title = "{{ project.title|escapejs }} — FINODAX";
+</script>
 {% endblock %}

@@ -89,12 +89,17 @@ def project(request, slug, uuid):
     except Portfolio.DoesNotExist:
         return redirect('finodax_home:home')
 
-    # Get project key features
     key_features = ProjectKeyFeatures.objects.filter(project=project).order_by('created_at')
+    related_projects = (
+        Portfolio.objects.exclude(pk=project.pk)
+        .select_related('category')
+        .order_by('order', '-created_at')[:3]
+    )
 
     context = {
         'project': project,
         'key_features': key_features,
+        'related_projects': related_projects,
     }
     return render(request, 'project.html', context)
 
